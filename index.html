@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BaFe₁₂O₁₉ · Hexaferrite Synthesis</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">RESEARCH · MATERIALS SCIENCE</div>
+    <h1 class="hero-title">
+      <span class="formula">BaFe<sub>12</sub>O<sub>19</sub></span>
+    </h1>
+    <p class="hero-subtitle">Barium Hexaferrite Synthesis</p>
+    <p class="hero-desc">An end-to-end visualization of the chemical synthesis of M-type barium hexaferrite — from precursor selection through crystalline phase formation.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-val">700–900</span><span class="stat-unit">°C</span><span class="stat-label">Calcination</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-val">11:1</span><span class="stat-unit"></span><span class="stat-label">Fe : Ba Ratio</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-val">4</span><span class="stat-unit">×</span><span class="stat-label">Synthesis Routes</span></div>
+    </div>
+    <div class="scroll-hint">
+      <span>EXPLORE PROCESS</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </header>
+
+  <!-- PRECURSORS SECTION -->
+  <section class="section precursors-section" id="precursors">
+    <div class="section-label">01 · PRECURSOR SELECTION</div>
+    <h2 class="section-title">Raw Materials</h2>
+    <p class="section-desc">The synthesis begins with choosing ionic precursor salts. The Fe:Ba molar ratio must be precisely maintained at approximately 11:1 to achieve phase-pure hexaferrite.</p>
+    <div class="precursor-grid">
+      <div class="precursor-card" data-element="Ba">
+        <div class="element-symbol">Ba</div>
+        <div class="element-name">Barium</div>
+        <div class="precursor-compounds">
+          <div class="compound active">Ba(NO₃)₂<span>Barium Nitrate</span></div>
+          <div class="compound">BaCl₂<span>Barium Chloride</span></div>
+          <div class="compound">Ba(CH₃COO)₂<span>Barium Acetate</span></div>
+        </div>
+        <div class="ratio-badge">1 mol</div>
+      </div>
+      <div class="ratio-connector">
+        <div class="connector-line"></div>
+        <div class="ratio-circle">Fe:Ba<br/>11:1</div>
+        <div class="connector-line"></div>
+      </div>
+      <div class="precursor-card" data-element="Fe">
+        <div class="element-symbol">Fe</div>
+        <div class="element-name">Iron</div>
+        <div class="precursor-compounds">
+          <div class="compound active">Fe(NO₃)₃<span>Iron(III) Nitrate</span></div>
+          <div class="compound">FeCl₃<span>Iron(III) Chloride</span></div>
+          <div class="compound">Fe₂(SO₄)₃<span>Iron Sulfate</span></div>
+        </div>
+        <div class="ratio-badge fe">11 mol</div>
+      </div>
+    </div>
+    <div class="equation-box">
+      <span class="eq-label">TARGET STOICHIOMETRY</span>
+      <div class="equation">BaO · 6Fe₂O₃ → BaFe₁₂O₁₉</div>
+    </div>
+  </section>
+
+  <!-- PROCESS FLOW -->
+  <section class="section flow-section" id="process">
+    <div class="section-label">02 · SYNTHESIS ROUTES</div>
+    <h2 class="section-title">Process Flow</h2>
+    <p class="section-desc">Select a synthesis method to explore its unique process pathway. Each route offers different control over morphology, crystallite size, and phase purity.</p>
+
+    <div class="route-tabs">
+      <button class="route-tab active" data-route="solgel">Sol-Gel</button>
+      <button class="route-tab" data-route="coprecip">Co-Precipitation</button>
+      <button class="route-tab" data-route="hydrothermal">Hydrothermal</button>
+      <button class="route-tab" data-route="combustion">Combustion</button>
+    </div>
+
+    <div class="flow-diagram" id="flowDiagram">
+      <!-- Steps injected by JS -->
+    </div>
+
+    <div class="route-info" id="routeInfo"></div>
+  </section>
+
+  <!-- HEAT TREATMENT -->
+  <section class="section heat-section" id="heat">
+    <div class="section-label">03 · THERMAL PROCESSING</div>
+    <h2 class="section-title">Calcination Profile</h2>
+    <p class="section-desc">Heat treatment drives crystallization into the hexagonal magnetoplumbite structure. Temperature and duration dictate grain size and magnetic properties.</p>
+    <div class="furnace-container">
+      <div class="furnace">
+        <div class="furnace-body">
+          <div class="furnace-glow" id="furnaceGlow"></div>
+          <div class="furnace-door">
+            <div class="door-window">
+              <div class="flame f1"></div>
+              <div class="flame f2"></div>
+              <div class="flame f3"></div>
+            </div>
+          </div>
+          <div class="furnace-label">HIGH-TEMP FURNACE</div>
+        </div>
+      </div>
+      <div class="temp-profile">
+        <div class="profile-header">
+          <span>TEMPERATURE PROFILE</span>
+          <div class="temp-display" id="tempDisplay">25 °C</div>
+        </div>
+        <div class="profile-stages">
+          <div class="stage" data-temp="25" data-label="Room Temp">
+            <div class="stage-marker"></div>
+            <div class="stage-info"><strong>Start</strong><br/>25°C</div>
+          </div>
+          <div class="stage" data-temp="200" data-label="Drying">
+            <div class="stage-marker"></div>
+            <div class="stage-info"><strong>Drying</strong><br/>200°C</div>
+          </div>
+          <div class="stage" data-temp="400" data-label="Decomposition">
+            <div class="stage-marker"></div>
+            <div class="stage-info"><strong>Decomp.</strong><br/>400°C</div>
+          </div>
+          <div class="stage" data-temp="700" data-label="Phase Formation">
+            <div class="stage-marker"></div>
+            <div class="stage-info"><strong>Phase Form.</strong><br/>700°C</div>
+          </div>
+          <div class="stage" data-temp="900" data-label="Sintering">
+            <div class="stage-marker"></div>
+            <div class="stage-info"><strong>Sintering</strong><br/>900°C</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-cursor" id="progressCursor"></div>
+        </div>
+        <div class="temp-events" id="tempEvents"></div>
+        <button class="run-btn" id="runBtn">▶ RUN SIMULATION</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRYSTAL STRUCTURE -->
+  <section class="section crystal-section" id="crystal">
+    <div class="section-label">04 · CRYSTAL STRUCTURE</div>
+    <h2 class="section-title">Hexagonal Magnetoplumbite</h2>
+    <p class="section-desc">BaFe₁₂O₁₉ adopts the M-type hexagonal structure (space group P6₃/mmc) with Ba²⁺ ions occupying 12-fold coordinated sites within close-packed oxygen layers.</p>
+    <div class="crystal-layout">
+      <div class="crystal-visual">
+        <canvas id="crystalCanvas" width="320" height="320"></canvas>
+        <div class="crystal-legend">
+          <div class="legend-item"><span class="dot ba"></span>Ba²⁺ ions</div>
+          <div class="legend-item"><span class="dot fe"></span>Fe³⁺ ions (5 sites)</div>
+          <div class="legend-item"><span class="dot ox"></span>O²⁻ ions</div>
+        </div>
+      </div>
+      <div class="crystal-props">
+        <div class="prop-card">
+          <div class="prop-icon">⬡</div>
+          <div class="prop-name">Crystal System</div>
+          <div class="prop-val">Hexagonal</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-icon">⚛</div>
+          <div class="prop-name">Space Group</div>
+          <div class="prop-val">P6₃/mmc</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-icon">📐</div>
+          <div class="prop-name">Lattice Params</div>
+          <div class="prop-val">a = 5.88 Å, c = 23.2 Å</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-icon">🧲</div>
+          <div class="prop-name">Anisotropy Field</div>
+          <div class="prop-val">~17 kOe</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-icon">⚡</div>
+          <div class="prop-name">Saturation Mag.</div>
+          <div class="prop-val">72 emu/g</div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-icon">🌡</div>
+          <div class="prop-name">Curie Temp.</div>
+          <div class="prop-val">450°C</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTERIZATION -->
+  <section class="section char-section" id="characterization">
+    <div class="section-label">05 · CHARACTERIZATION</div>
+    <h2 class="section-title">Analysis Techniques</h2>
+    <p class="section-desc">Multiple analytical tools confirm the phase purity, morphology, and magnetic performance of the synthesized hexaferrite microparticles.</p>
+    <div class="char-grid">
+      <div class="char-card" data-tech="xrd">
+        <div class="char-icon">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <polyline points="0,35 5,33 10,28 15,20 17,8 19,20 21,32 25,33 30,35 35,33 40,28 45,20 47,8 49,20 51,32 55,33 60,35" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>XRD Analysis</h3>
+        <p>X-ray Diffraction confirms the hexagonal phase with characteristic peaks at 2θ ≈ 32°, 34°, confirming BaFe₁₂O₁₉ formation.</p>
+        <div class="char-tag">Phase Identification</div>
+      </div>
+      <div class="char-card" data-tech="sem">
+        <div class="char-icon">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <circle cx="15" cy="20" r="8" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+            <circle cx="35" cy="15" r="6" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+            <circle cx="48" cy="25" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+            <circle cx="15" cy="20" r="2" fill="var(--accent)"/>
+            <circle cx="35" cy="15" r="2" fill="var(--accent)"/>
+            <circle cx="48" cy="25" r="2" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <h3>SEM / TEM</h3>
+        <p>Electron microscopy reveals hexagonal platelet morphology, crystallite size in the 0.1–5 µm range depending on synthesis route.</p>
+        <div class="char-tag">Morphology</div>
+      </div>
+      <div class="char-card" data-tech="vsm">
+        <div class="char-icon">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <path d="M0,20 Q10,5 20,20 Q30,35 40,20 Q50,5 60,20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="30" y1="5" x2="30" y2="35" stroke="var(--accent-dim)" stroke-width="1" stroke-dasharray="3"/>
+            <line x1="5" y1="20" x2="55" y2="20" stroke="var(--accent-dim)" stroke-width="1" stroke-dasharray="3"/>
+          </svg>
+        </div>
+        <h3>VSM</h3>
+        <p>Vibrating Sample Magnetometry yields hysteresis loops to extract coercivity (Hc), saturation and remanent magnetization values.</p>
+        <div class="char-tag">Magnetic Properties</div>
+      </div>
+      <div class="char-card" data-tech="ftir">
+        <div class="char-icon">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <polyline points="0,20 8,20 12,10 16,30 20,15 24,25 28,20 36,20 40,8 44,32 48,18 52,22 56,20 60,20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>FTIR Spectroscopy</h3>
+        <p>Absorption bands at ~580 cm⁻¹ and ~440 cm⁻¹ confirm Fe–O stretching vibrations characteristic of the spinel and hexaferrite phases.</p>
+        <div class="char-tag">Bonding Analysis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-formula">BaFe₁₂O₁₉</div>
+    <div class="footer-text">M-TYPE HEXAFERRITE · MATERIALS SCIENCE RESEARCH</div>
+    <div class="footer-line"></div>
+    <div class="footer-sub">Synthesis routes: Sol-Gel · Co-Precipitation · Hydrothermal · Combustion</div>
+  </footer>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
